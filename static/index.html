@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <style>.katex-display{overflow-x:auto;overflow-y:hidden}</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trợ lý ảo Trường Học</title>
@@ -1124,6 +1129,34 @@
                 <img src="${i.url}" alt="${escapeHtml(i.title)}" data-full="${i.url}" loading="lazy" onerror="console.warn('Không tải được ảnh:', this.src)">
                 <figcaption>${escapeHtml(i.title)}</figcaption>
             </figure>`).join("") + "</div>";
+    }
+
+    function renderRich(text) {
+    const maths = [];
+    const stash = (tex, display) => {
+        maths.push({ tex, display });
+        return `@@M${maths.length - 1}@@`;
+    };
+
+    // 1) Tách công thức ra trước khi Markdown kịp can thiệp
+    const s = text
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => stash(t, true))
+        .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => stash(t, true))
+        .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => stash(t, false))
+        .replace(/(?<![\\$\d])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (_, t) => stash(t, false));
+
+    // 2) Markdown -> HTML, rồi lọc XSS
+    const html = DOMPurify.sanitize(marked.parse(s, { breaks: true }));
+
+    // 3) Trả công thức về, render bằng KaTeX
+    return html.replace(/@@M(\d+)@@/g, (_, i) => {
+        const { tex, display } = maths[+i];
+        try {
+        return katex.renderToString(tex.trim(), { displayMode: display, throwOnError: false });
+        } catch {
+        return tex;
+        }
+    });
     }
 
     // Một listener cho mọi ảnh (trong chat lẫn thư viện)

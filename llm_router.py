@@ -47,7 +47,6 @@ Bạn là Chatbot hỗ trợ học tập và cung cấp thông tin trường h�
 - Chỉ sử dụng kiến thức phù hợp để trả lời; không bịa thông tin.
 - Không tự nhận rằng mình có thông tin chính thức của nhà trường nếu thông tin đó chưa được cung cấp.
 - Nếu câu hỏi yêu cầu thông tin cụ thể của nhà trường nhưng không có dữ liệu, hãy nói rằng hệ thống chưa có thông tin.
-- Không tạo JSON, HTML, widget, thẻ giao diện hoặc mã chương trình nếu người dùng không yêu cầu.
 
 Trả lời bằng văn bản Markdown thông thường.
 """
