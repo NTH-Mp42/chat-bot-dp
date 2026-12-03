@@ -1131,33 +1131,6 @@
             </figure>`).join("") + "</div>";
     }
 
-    function renderRich(text) {
-    const maths = [];
-    const stash = (tex, display) => {
-        maths.push({ tex, display });
-        return `@@M${maths.length - 1}@@`;
-    };
-
-    // 1) Tách công thức ra trước khi Markdown kịp can thiệp
-    const s = text
-        .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => stash(t, true))
-        .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => stash(t, true))
-        .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => stash(t, false))
-        .replace(/(?<![\\$\d])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (_, t) => stash(t, false));
-
-    // 2) Markdown -> HTML, rồi lọc XSS
-    const html = DOMPurify.sanitize(marked.parse(s, { breaks: true }));
-
-    // 3) Trả công thức về, render bằng KaTeX
-    return html.replace(/@@M(\d+)@@/g, (_, i) => {
-        const { tex, display } = maths[+i];
-        try {
-        return katex.renderToString(tex.trim(), { displayMode: display, throwOnError: false });
-        } catch {
-        return tex;
-        }
-    });
-    }
 
     // Một listener cho mọi ảnh (trong chat lẫn thư viện)
     document.addEventListener("click", e => {
@@ -1715,6 +1688,38 @@
 
     marked.setOptions({ breaks: true });
 
+    /** Markdown + công thức LaTeX (KaTeX), có lọc XSS */
+    function renderRich(text) {
+        const codes = [];
+        const maths = [];
+
+        // 0) Giữ nguyên code (tránh nhầm $ trong code là công thức)
+        let s = text.replace(/```[\s\S]*?```|`[^`\n]+`/g, m => `@@C${codes.push(m) - 1}@@`);
+
+        // 1) Tách công thức ra trước khi Markdown kịp ăn mất dấu "\"
+        const stash = (tex, display) => `@@M${maths.push({ tex, display }) - 1}@@`;
+        s = s
+            .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => stash(t, true))
+            .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => stash(t, true))
+            .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => stash(t, false))
+            .replace(/(?<![\\$\d])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (_, t) => stash(t, false));
+
+        // 2) Trả code về chỗ cũ
+        s = s.replace(/@@C(\d+)@@/g, (_, i) => codes[+i]);
+
+        // 3) Markdown -> HTML, lọc XSS
+        const html = DOMPurify.sanitize(marked.parse(s));
+
+        // 4) Trả công thức về, render bằng KaTeX
+        return html.replace(/@@M(\d+)@@/g, (_, i) => {
+            const { tex, display } = maths[+i];
+            try {
+                return katex.renderToString(tex.trim(), { displayMode: display, throwOnError: false });
+            } catch {
+                return tex;
+            }
+        });
+    }
     function handleKeyPress(event) {
         if (event.key === "Enter") {
             sendMessage();
@@ -1842,7 +1847,11 @@
             const botMsgDiv = document.createElement("div");
             botMsgDiv.className = "message bot";
             const imagesHtml = renderImages(data.images);
-            const contentHtml = marked.parse(markdownText);
+            // Trước
+            //const contentHtml = marked.parse(markdownText);
+
+            // Sau
+            const contentHtml = renderRich(markdownText);
 
             const citationsHtml = renderCitations(
                 sources,
