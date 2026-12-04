@@ -40,40 +40,36 @@ DIRECT_KEYWORDS = [
     "cảm ơn",
     "thanks",
     "thank you",
-    "bạn là ai",
-    "bạn có thể làm gì",
+    "bạn",
     "bằng bao nhiêu",
-    "pythagore",
-    "định luật",
-    "cách làm bài",
+    "định"
+    "cách làm",
     "bằng mấy",
-    "làm thế nào",
+    "làm thế",
     "làm bài",
     "bằng mấy",
     "từ mới",
     "nghĩa",
     "khai triển",
+    "tốc",
+    "cách tính"
 ]
 RAG_KEYWORDS = [
     "trường",
-    "thpt hoài đức a",
     "hoài đức a",
-    "hiệu trưởng",
+    "hiệu",
     "thành lập",
-    "kỷ niệm",
-    "kỉ niệm",
+    "niệm",
     "clb",
-    "câu lạc bộ",
+    "câu lạc",
     "giáo viên",
-    "học sinh",
-    "lịch học",
+    "học",
     "nội quy",
     "phòng học",
-    "cơ sở vật chất",
+    "sở vật",
 ]
 TKB_KEYWORDS = [
     "thời khóa biểu",
-    "thời khoá biểu",
     "tkb",
     "lịch học",
     "lịch dạy",
@@ -130,9 +126,41 @@ def detect_mode(query: str) -> str:
     # "11A1 thứ 2 học gì?"
     # "11A1 tiết 3 ai dạy?"
     # "lịch dạy của thầy Quyết"
-    if has_class or has_tkb_word:
-        return "tkb"
+    # Nhận diện câu hỏi về giáo viên
+    has_teacher_prefix = bool(
+        re.search(
+            r"\b(?:thầy|thay|cô|co)\s+\w+",
+            q,
+            re.IGNORECASE
+        )
+    )
 
+    has_teacher_intent = any(
+        _keyword_in_text(word, q)
+        for word in [
+            "dạy", "day",
+            "lịch", "lich",
+            "tiết", "tiet",
+            "lớp", "lop"
+        ]
+    )
+
+    # Trường hợp chỉ nhập tên giáo viên + môn học:
+    # Ví dụ: "Thầy Quyết Toán"
+    has_teacher_subject = False
+
+    if has_teacher_prefix:
+        try:
+            has_teacher_subject = detect_teacher_subject(q) is not None
+        except Exception:
+            logger.exception("Không thể nhận diện môn học trong câu hỏi TKB")
+
+    if (
+        has_class
+        or has_tkb_word
+        or (has_teacher_prefix and (has_teacher_intent or has_teacher_subject))
+    ):
+        return "tkb"
     # =========================
     # RAG
     # =========================
@@ -148,6 +176,87 @@ def detect_mode(query: str) -> str:
             return "direct"
 
     return "rag"
+def detect_teacher_subject(query):
+    """
+    Nhận diện môn học từ câu hỏi dựa trên danh sách môn
+    thực tế trong database.
+    """
+
+    q = tkb_store.normalize_text(query)
+
+    teachers = tkb_store.get_all_teachers()
+
+    subjects = {
+        tkb_store.normalize_text(x["mon"]): x["mon"]
+        for x in teachers
+        if x.get("mon")
+    }
+
+    # Ưu tiên tên môn dài hơn để tránh khớp nhầm.
+    for subject_normalized, subject_original in sorted(
+        subjects.items(),
+        key=lambda x: len(x[0]),
+        reverse=True
+    ):
+        if re.search(
+            r"(?<!\w)" + re.escape(subject_normalized) + r"(?!\w)",
+            q
+        ):
+            return subject_original
+
+    return None
+
+
+def format_teacher_schedule(rows, teacher_name):
+    """
+    Gom lịch giáo viên thành hai nhóm:
+    BUỔI SÁNG và BUỔI CHIỀU.
+    """
+
+    if not rows:
+        return f"Không tìm thấy lịch dạy của {teacher_name}."
+
+    groups = {
+        "sang": [],
+        "chieu": []
+    }
+
+    for item in sorted(
+        rows,
+        key=lambda x: (x["thu"], x["tiet"])
+    ):
+        buoi = str(item.get("buoi", "")).lower()
+
+        if buoi in groups:
+            groups[buoi].append(item)
+        else:
+            # Dữ liệu buổi không xác định vẫn được giữ lại.
+            groups.setdefault("khac", []).append(item)
+
+    lines = [
+        f"Lịch dạy của {teacher_name}:"
+    ]
+
+    for buoi, label in [
+        ("sang", "BUỔI SÁNG"),
+        ("chieu", "BUỔI CHIỀU"),
+        ("khac", "BUỔI KHÁC")
+    ]:
+        items = groups.get(buoi, [])
+
+        if not items:
+            continue
+
+        lines.append("")
+        lines.append(f"**{label}**")
+
+        for item in items:
+            lines.append(
+                f"- Thứ {item['thu']}, tiết {item['tiet']}: "
+                f"{item['mon']} - lớp {item['lop']}"
+            )
+
+    return "\n".join(lines)
 def handle_tkb_query(query: str) -> str:
     q = query.lower().strip()
 
@@ -217,7 +326,6 @@ def handle_tkb_query(query: str) -> str:
                 f"Thứ {thu}, tiết {tiet} của lớp {lop}:\n"
                 f"Môn: {result['mon']}\n"
                 f"Giáo viên: {result['ho_ten']}\n"
-                f"Mã GV: {result['gv_code']}"
             )
 
         # 11A1 Thứ 2
@@ -264,23 +372,60 @@ def handle_tkb_query(query: str) -> str:
     # 5. HỎI LỊCH GIÁO VIÊN
     # ========================================================
 
-    # "lịch dạy của Nguyễn Hữu Quyết"
     teacher_query = re.search(
-        r"(?:lịch\s+dạy\s+của|lịch\s+của|lịch\s+dạy|lịch|thời\s+khóa\s+biểu\s+của)"
-        r"\s+(?:(?:thầy|cô)\s+)?(.+)",
+        r"(?:lịch\s+dạy\s+của|lịch\s+của|lịch\s+dạy|"
+        r"lịch|thời\s+khóa\s+biểu\s+của|"
+        r"thầy|thay|cô|co)"
+        r"\s+(?:(?:thầy|thay|cô|co)\s+)?(.+)",
         query,
         re.IGNORECASE
     )
 
     if teacher_query:
-        name = teacher_query.group(1).strip(" ?.")
 
-        matches = tkb_store.tim_giao_vien_theo_ten(name)
+        name_part = teacher_query.group(1).strip(" ?.!")
+
+        # Nhận diện môn học từ database.
+        mon = detect_teacher_subject(query)
+
+        # Loại bỏ từ chỉ môn học khỏi phần tên.
+        name = name_part
+
+        if mon:
+            mon_normalized = tkb_store.normalize_text(mon)
+            name_normalized = tkb_store.normalize_text(name)
+
+            # Xóa tên môn khỏi phần tên giáo viên.
+            pattern = re.compile(
+                r"(?<!\w)" + re.escape(mon_normalized) + r"(?!\w)",
+                re.IGNORECASE
+            )
+
+            name = pattern.sub("", name_normalized).strip()
+
+        # Loại bỏ các từ chỉ mục đích hỏi.
+        name = re.sub(
+            r"\b(day|dạy|nhung lop nao|những lớp nào|"
+            r"vao lop nao|vào lớp nào|thu|thứ|tiet|tiết)\b",
+            "",
+            name,
+            flags=re.IGNORECASE
+        ).strip()
+
+        # Không để phần tên rỗng hoặc chỉ còn từ không có ý nghĩa.
+        if not name:
+            return (
+                "Bạn vui lòng cung cấp tên giáo viên, "
+                "ví dụ: Thầy Quyết dạy Toán."
+            )
+
+        matches = tkb_store.tim_giao_vien_theo_ten(name, mon)
 
         if not matches:
             return (
-                f"Không tìm thấy giáo viên có tên "
-                f"“{name}” trong dữ liệu TKB."
+                f"Không tìm thấy giáo viên phù hợp với tên "
+                f"“{name}”"
+                + (f", môn {mon}." if mon else ".")
             )
 
         if len(matches) > 1:
@@ -290,10 +435,9 @@ def handle_tkb_query(query: str) -> str:
             ]
 
             return (
-                "Có nhiều giáo viên trùng tên:\n"
+                "Có nhiều giáo viên phù hợp với thông tin bạn cung cấp:\n"
                 + "\n".join(lines)
-                + "\n\nVui lòng cho biết mã giáo viên nếu muốn "
-                  "xem chính xác lịch dạy."
+                + "\n\nVui lòng cung cấp thêm môn học hoặc họ tên đầy đủ."
             )
 
         gv_code = matches[0]["gv_code"]
@@ -304,7 +448,7 @@ def handle_tkb_query(query: str) -> str:
         if not rows:
             return f"Không tìm thấy lịch dạy của {teacher_name}."
 
-        # Nếu người dùng hỏi theo ngày cụ thể
+        # Lọc theo thứ nếu người dùng có hỏi ngày cụ thể.
         if thu is not None:
             rows = [
                 item for item in rows
@@ -317,36 +461,7 @@ def handle_tkb_query(query: str) -> str:
                     f"vào Thứ {thu}."
                 )
 
-            lines = [
-                f"Lịch dạy của {teacher_name} - Thứ {thu}:"
-            ]
-
-            for item in sorted(rows, key=lambda x: x["tiet"]):
-                lines.append(
-                    f"- Tiết {item['tiet']}: "
-                    f"{item['mon']} - lớp {item['lop']} "
-                    f"({item['buoi']})"
-                )
-
-            return "\n".join(lines)
-
-        # Không hỏi ngày → trả toàn bộ lịch
-        lines = [
-            f"Lịch dạy của {teacher_name}:"
-        ]
-
-        for item in sorted(
-            rows,
-            key=lambda x: (x["thu"], x["tiet"])
-        ):
-            lines.append(
-                f"- Thứ {item['thu']}, tiết {item['tiet']}: "
-                f"{item['mon']} - lớp {item['lop']} "
-                f"({item['buoi']})"
-            )
-
-        return "\n".join(lines)
-
+        return format_teacher_schedule(rows, teacher_name)
     # ========================================================
     # 6. KHÔNG ĐỦ THÔNG TIN
     # ========================================================

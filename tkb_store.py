@@ -1,8 +1,29 @@
 import sqlite3
+import unicodedata
 from pathlib import Path
 from typing import Optional
+import unicodedata
 
+def normalize_text(text):
+    """
+    Chuẩn hóa văn bản:
+    - Chữ thường
+    - Bỏ dấu tiếng Việt
+    - Chuẩn hóa khoảng trắng
+    """
+    if not text:
+        return ""
 
+    text = str(text).lower().strip()
+    text = text.replace("đ", "d")
+
+    text = unicodedata.normalize("NFD", text)
+    text = "".join(
+        char for char in text
+        if unicodedata.category(char) != "Mn"
+    )
+
+    return " ".join(text.split())
 # ============================================================
 # CẤU HÌNH
 # ============================================================
@@ -99,10 +120,10 @@ def normalize_lop(lop):
 def get_buoi_label(buoi):
     """Chuyển tên buổi thành cách hiển thị đẹp."""
     if buoi == "sang":
-        return "Sáng"
+        return "Buổi sáng"
 
     if buoi == "chieu":
-        return "Chiều"
+        return "Buổi chiều"
 
     return str(buoi)
 
@@ -386,18 +407,60 @@ def lich_giao_vien(gv_code):
 # TÌM GIÁO VIÊN THEO TÊN
 # ============================================================
 
-def tim_giao_vien_theo_ten(ho_ten):
-    """
-    Tìm giáo viên theo tên.
+# ============================================================
+# TÌM GIÁO VIÊN THEO TÊN RÚT GỌN VÀ MÔN HỌC
+# ============================================================
 
-    Có thể trả về nhiều người nếu trùng tên.
-    Đây là chủ ý để chatbot không đoán nhầm.
+def normalize_text(text):
+    """
+    Chuẩn hóa văn bản:
+    - Chuyển thành chữ thường.
+    - Bỏ dấu tiếng Việt.
+    - Chuẩn hóa khoảng trắng.
+    """
+
+    if not text:
+        return ""
+
+    text = str(text).lower().strip()
+
+    # Chuyển đ thành d
+    text = text.replace("đ", "d")
+
+    # Bỏ dấu tiếng Việt
+    text = unicodedata.normalize("NFD", text)
+    text = "".join(
+        char for char in text
+        if unicodedata.category(char) != "Mn"
+    )
+
+    # Chuẩn hóa khoảng trắng
+    return " ".join(text.split())
+
+
+def tim_giao_vien_theo_ten(ho_ten, mon=None):
+    """
+    Tìm giáo viên bằng họ tên đầy đủ hoặc tên gọi rút gọn.
+
+    Ví dụ:
+        tim_giao_vien_theo_ten("Nguyễn Hữu Quyết")
+        tim_giao_vien_theo_ten("Quyết")
+        tim_giao_vien_theo_ten("Ánh", "Toán")
+
+    Nếu có môn học, kết quả sẽ được lọc theo cả tên và môn.
+    Không tự chọn một giáo viên nếu có nhiều kết quả phù hợp.
     """
 
     if not ho_ten:
         return []
 
-    ho_ten = ho_ten.strip()
+    ten_chuan = normalize_text(ho_ten)
+    mon_chuan = normalize_text(mon) if mon else None
+
+    ten_tokens = set(ten_chuan.split())
+
+    if not ten_tokens:
+        return []
 
     conn = get_connection()
 
@@ -409,15 +472,48 @@ def tim_giao_vien_theo_ten(ho_ten):
                 mon,
                 chuc_vu
             FROM giaovien
-            WHERE ho_ten LIKE ?
             ORDER BY ho_ten, gv_code
-        """, (f"%{ho_ten}%",)).fetchall()
+        """).fetchall()
 
-        return [dict(row) for row in rows]
+        results = []
+
+        for row in rows:
+            teacher = dict(row)
+
+            ten_gv = normalize_text(teacher.get("ho_ten"))
+            mon_gv = normalize_text(teacher.get("mon"))
+
+            ten_gv_tokens = set(ten_gv.split())
+
+            # Cho phép tìm bằng tên đầy đủ hoặc một phần tên.
+            # Ví dụ "Nguyễn Hữu Quyết" hoặc chỉ "Quyết".
+            name_match = (
+                ten_chuan in ten_gv
+                or ten_tokens.issubset(ten_gv_tokens)
+            )
+
+            if not name_match:
+                continue
+
+            # Nếu có môn học thì phải khớp môn.
+            if mon_chuan:
+                if mon_chuan not in mon_gv:
+                    continue
+
+            results.append(teacher)
+
+        return results
 
     finally:
         conn.close()
 
+
+def tim_giao_vien_theo_ten_va_mon(ten, mon):
+    """
+    Hàm tương thích với cách gọi cũ.
+    """
+
+    return tim_giao_vien_theo_ten(ten, mon)
 
 # ============================================================
 # TÌM GIÁO VIÊN DẠY MỘT LỚP

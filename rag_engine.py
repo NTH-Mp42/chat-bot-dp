@@ -164,7 +164,7 @@ _HISTORY_PHRASES = (
     "hieu truong thu", "hieu truong dau", "hieu truong qua cac thoi ky",
     "hieu truong qua cac thoi ki", "danh sach hieu truong", "lich su hieu truong",
 )
-_HISTORY_DOC_PHRASES = ("hieu truong qua cac thoi ky", "hieu truong qua cac thoi ki")
+_HISTORY_DOC_PHRASES = "hieu truong qua cac thoi"
 
 
 class RAGEngine:
