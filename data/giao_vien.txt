@@ -1,4 +1,31 @@
-=== DANH SÁCH GIÁO VIÊN VÀ NHÂN VIÊN ===
+# Đội ngũ giáo viên trường
+
+## Thống kê đội ngũ giáo viên
+
+Tổng số giáo viên theo bảng thống kê 15 môn: 93 người.
+- Giáo viên biên chế: 81 người.
+- Giáo viên hợp đồng: 12 người.
+
+## Số lượng giáo viên theo môn
+
+- Toán: 15 giáo viên (13 biên chế, 2 hợp đồng).
+- Ngữ văn: 12 giáo viên (9 biên chế, 3 hợp đồng).
+- Tiếng Anh: 11 giáo viên (10 biên chế, 1 hợp đồng).
+- Vật lí: 9 giáo viên (7 biên chế, 2 hợp đồng).
+- Giáo dục thể chất: 7 giáo viên (5 biên chế, 2 hợp đồng).
+- Hóa học: 7 giáo viên (7 biên chế).
+- Lịch sử: 5 giáo viên (4 biên chế, 1 hợp đồng).
+- Địa lí: 5 giáo viên (5 biên chế).
+- KTCN - NN: 5 giáo viên (5 biên chế).
+- Giáo dục kinh tế và pháp luật: 4 giáo viên (4 biên chế).
+- Sinh học: 4 giáo viên (4 biên chế).
+- Tin học: 4 giáo viên (4 biên chế).
+- Giáo dục quốc phòng và an ninh: 3 giáo viên (2 biên chế, 1 hợp đồng).
+- Âm nhạc: 1 giáo viên (1 biên chế).
+- Mỹ thuật: 1 giáo viên (1 biên chế).
+Tổng cộng: 93 giáo viên.
+
+##DANH SÁCH GIÁO VIÊN VÀ NHÂN VIÊN 
 
 Họ và tên                | Ngày sinh  | Giới tính | Môn dạy    | Chức vụ 	        | Mã giáo viên      	    
 -----------------------------------------------------------------------------------------------------
@@ -15,12 +42,12 @@ Nguyễn Thị Khánh         | 02/09/1972 | Nữ        | Toán       | Giáo v
 Hà Thành                 | 01/06/1980 | Nữ        | Toán       | Giáo viên		| ThànhT
 Phan Thị Thu Hà          | 12/09/1978 | Nữ        | Toán       | Giáo viên		| PHàT
 Nguyễn Thị Huyền         | 25/04/1990 | Nữ        | Toán       | Giáo viên		| HuyềnT
-Trần Thị Hồng Minh       | 13/04/1985 | Nữ        | Toán       | Tổ phó chuyên môn	| MinhT
+Trần Thị Hồng Minh       | 13/04/1985 | Nữ        | Toán       | Giáo viên và là Tổ phó chuyên môn	| MinhT
 Nguyễn Thị Quỳnh         | 15/02/1991 | Nữ        | Toán       | Giáo viên		| QuỳnhT
 Nguyễn Hoài Ly           | 13/03/2000 | Nữ        | Toán       | Giáo viên		| P.LyT
 Nguyễn Phương Ly         | 04/09/2004 | Nữ        | Toán       | Giáo viên		| HLyT
 Nguyễn Quang Tuấn        | 14/02/1995 | Nam       | Toán       | Giáo viên		| TuấnT
-Triệu Thị Lệ Na          | 10/10/1981 | Nữ        | Vật lý     | Tổ phó chuyên môn	| NaL
+Triệu Thị Lệ Na          | 10/10/1981 | Nữ        | Vật lý     | Giáo viên và là Tổ phó chuyên môn	| NaL
 Nguyễn Thị Ngọc Ánh      | 15/08/1984 | Nữ        | Vật lý     | Giáo viên		| ÁnhL
 Nguyễn Thị Thanh Huyền   | 06/08/1982 | Nữ        | Vật lý     | Giáo viên		| HuyềnL
 Nguyễn Minh Thành        | 25/08/1985 | Nam       | Vật lý     | Giáo viên		| ThànhL
@@ -28,9 +55,9 @@ Dương Thị Bích Ngọc      | 15/02/1989 | Nữ        | Vật lý     | Gi�
 Đỗ Thị Ngọc Hà           | 18/11/1986 | Nữ        | Vật lý     | Giáo viên		| HàL
 Phạm Thị Anh Phương      | 16/04/1974 | Nữ        | Vật lý     | Giáo viên		| PhươngL
 Hoàng Nhật Linh          | 30/12/2003 | Nữ        | Vật lý     | Giáo viên		| LinhL
-Nguyễn Đăng Hành         | 30/09/1998 | Nam       | Vật lý     | Bí thư đoàn		| HànhL
+Nguyễn Đăng Hành         | 30/09/1998 | Nam       | Vật lý     | Giáo viên và là Bí thư đoàn		| HànhL
 Nguyễn Thị Thanh Hương   | 12/10/1976 | Nữ        | Tin        | Giáo viên		| HươngT
-Lý Minh Chi              | 24/09/1981 | Nữ        | Tin        | TKHĐ			| ChiT
+Lý Minh Chi              | 24/09/1981 | Nữ        | Tin        | Giáo viên		| ChiT
 Phạm Thị An              | 01/12/1983 | Nữ        | Tin        | Giáo viên		| AnT
 Đức Thị Nhung            | 18/09/1987 | Nữ        | Tin        | Giáo viên		| NhungT
 Vũ Thị Lựu               | 08/01/1972 | Nữ        | Hóa học    | Giáo viên		| LựuH
@@ -38,15 +65,15 @@ Phí Thị Phương           | 21/11/1983 | Nữ        | Hóa học    | Giáo
 Bùi Thị Vân Hồng         | 22/02/1975 | Nữ        | Hóa học    | Giáo viên		| HồngH
 Nguyễn Thị An Chung      | 30/08/1983 | Nữ        | Hóa học    | Giáo viên		| ChungH
 Phùng Thị Thanh Mai      | 24/10/1983 | Nữ        | Hóa học    | Giáo viên		| MaiH
-Lê Đức Tùng              | 01/04/1986 | Nam       | Hóa học    | TKHĐ			| TùngH
+Lê Đức Tùng              | 01/04/1986 | Nam       | Hóa học    | Giáo viên		| TùngH
 Nguyễn Thế Minh          | 15/06/1981 | Nam       | Hóa học    | Giáo viên		| MinhH
 Nguyễn Trung Đông        | 05/12/1973 | Nam       | Thể dục    | Giáo viên		| ĐôngTD
-Nguyễn Tiến Dũng         | 29/10/1972 | Nam       | Thể dục    | Tổ phó chuyên môn	| DũngTD
+Nguyễn Tiến Dũng         | 29/10/1972 | Nam       | Thể dục    | Giáo viên và là Tổ phó chuyên môn	| DũngTD
 Hoàng Thị Lê             | 20/01/1983 | Nữ        | Thể dục    | Giáo viên		| LêTD
 Nguyễn Thị Oanh          | 26/10/1985 | Nữ        | Thể dục    | Giáo viên		| OanhTD
 Hoàng Kim Anh            | 20/02/1979 | Nam       | GDQP-AN    | Giáo viên		| AnhQP
 Trương Thị Hương         | 28/01/1987 | Nữ        | GDQP-AN    | Giáo viên		| HươngQP
-Lê Thị Lợi               | 16/12/1978 | Nữ        | Sinh học   | Tổ trưởng chuyên môn	| LợiS
+Lê Thị Lợi               | 16/12/1978 | Nữ        | Sinh học   | Giáo viên và là Tổ trưởng chuyên môn	| LợiS
 Nguyễn Thị Bích Thủy     | 09/02/1977 | Nữ        | Sinh học   | Giáo viên		| ThủyS
 Doãn Thị Minh Nguyệt     | 02/01/1979 | Nữ        | Sinh học   | Giáo viên		| NguyệtS
 Nguyễn Phương Hoa        | 24/10/1996 | Nữ        | Sinh học   | Giáo viên		| HoaS
@@ -59,7 +86,7 @@ Nguyễn Thị Mỹ Hạnh       | 18/04/1974 | Nữ        | Ngữ văn    | Gi
 Nguyễn Thị Vân           | 04/05/1975 | Nữ        | Ngữ văn    | Giáo viên		| VânV
 Nguyễn Thị Biên          | 13/01/1975 | Nữ        | Ngữ văn    | Giáo viên		| BiênV
 Nguyễn Thị Thu Hằng      | 15/11/1977 | Nữ        | Ngữ văn    | Giáo viên		| HằngV
-Nguyễn Hoài Hương        | 15/06/1981 | Nữ        | Ngữ văn    | Tổ trưởng chuyên môn	| HươngV
+Nguyễn Hoài Hương        | 15/06/1981 | Nữ        | Ngữ văn    | Giáo viên và là Tổ trưởng chuyên môn	| HươngV
 Vũ Thúy Hằng             | 23/04/1977 | Nữ        | Ngữ văn    | Giáo viên		| VHằngV
 Nguyễn Thị Tuyết         | 22/11/1978 | Nữ        | Ngữ văn    | Giáo viên		| TuyếtV
 Trần Tiến Dũng           | 17/10/1973 | Nam       | Ngữ văn    | Giáo viên		| DũngV
@@ -72,12 +99,12 @@ Ngô Thị Tố Nga           | 02/06/1978 | Nữ        | Địa lý     | Giá
 Nguyễn Thị Liên          | 01/03/1992 | Nữ        | Địa lý     | Giáo viên		| LiênĐ
 Trần Thị Tuyết           | 08/08/1997 | Nữ        | Địa lý     | Giáo viên		| TuyếtĐ
 Nguyễn Thị Thúy          | 08/07/1975 | Nữ        | Lịch sử    | Giáo viên		| ThúySử
-Phạm Thị Thu Huyền       | 03/03/1976 | Nữ        | Lịch sử    | Tổ trưởng chuyên môn	| HuyềnHĐSử
+Phạm Thị Thu Huyền       | 03/03/1976 | Nữ        | Lịch sử    | Giáo viên và là Tổ trưởng chuyên môn	| HuyềnHĐSử
 Phạm Thị Mỹ Phương       | 13/03/1980 | Nữ        | Lịch sử    | Giáo viên		| PhươngS
 Nguyễn Thị Phương Thảo   | 24/09/1976 | Nữ        | Lịch sử    | Giáo viên		| ThảoS
 Nguyễn Thị Thanh Huyền   | 11/02/2002 | Nữ        | Lịch sử    | Giáo viên		| HuyềnS
 Nguyễn Quốc Toàn         | 17/12/1967 | Nam       | GDKT-PL    | Giáo viên		| ToànKTPL
-Hoàng Thị Tuyến          | 10/04/1976 | Nữ        | GDKT-PL    | Tổ phó chuyên môn	| TuyếnKTPL
+Hoàng Thị Tuyến          | 10/04/1976 | Nữ        | GDKT-PL    | GIáo viên và là Tổ phó chuyên môn	| TuyếnKTPL
 Nguyễn Thị Dịu           | 15/07/1977 | Nữ        | GDKT-PL    | Giáo viên		| DịuKTPL
 Nguyễn Thị Lợi           | 18/10/1982 | Nữ        | GDKT-PL    | Giáo viên		| LợiKTPL
 Phan Tiến                | 26/04/1973 | Nam       | Tiếng anh  | Giáo viên		| TiếnA
@@ -88,13 +115,13 @@ Lương Thị Kim Thanh      | 18/02/1971 | Nữ        | Tiếng anh  | Giáo v
 Nguyễn Thị Vân           | 20/05/1976 | Nữ        | Tiếng anh  | Giáo viên		| VânA
 Nguyễn Thị Nga           | 05/02/1979 | Nữ        | Tiếng anh  | Giáo viên		| NgaA
 Nguyễn Thị Mỹ Bình       | 03/09/1973 | Nữ        | Tiếng anh  | Giáo viên		| BìnhA
-Nguyễn Thị Quế Hương     | 22/07/1985 | Nữ        | Tiếng anh  | Tổ phó chuyên môn	| HươngA
-Nguyễn Thu Hiền          | 05/11/1978 | Nữ        | Tiếng anh  | Tổ trưởng chuyên môn	| HiềnA
+Nguyễn Thị Quế Hương     | 22/07/1985 | Nữ        | Tiếng anh  | Giáo viên và là Tổ phó chuyên môn	| HươngA
+Nguyễn Thu Hiền          | 05/11/1978 | Nữ        | Tiếng anh  | Giáo viên và làTổ trưởng chuyên môn	| HiềnA
 Đàm Thị Ngọc Ánh         | 31/03/2003 | Nữ        | Tiếng anh  | Giáo viên		| ÁnhNN
 Trần Thị Mai Hương       | 10/12/2003 | Nữ        | Mỹ thuật   | Giáo viên		| HươngMT
 Bùi Thị Hoa              | 06/04/1995 | Nữ        | Âm nhạc    | Giáo viên		| HoaAN
 Cấn Ngọc Đoàn            | 25/05/2001 | Nam       | Thể dục    | Giáo viên		| Đoàn
-Nguyễn Thị Nhung         | 20/07/1974 | Nữ        | Thủ quỹ    | TTVP
+Nguyễn Thị Nhung         | 20/07/1974 | Nữ        | Thủ quỹ    | Tổ trưởng văn phòng
 Nguyễn Thị Vân           | 29/11/1984 | Nữ        | Kế toán    | Nhân viên
 Nguyễn Thị Lan Anh       | 09/12/1980 | Nữ        | Thư viện   | Nhân viên
 Vũ Thị Phượng            | 21/09/1985 | Nữ        | Thiết bị   | Nhân viên
